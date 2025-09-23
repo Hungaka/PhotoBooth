@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35919.96
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "App_Photobooth", "App_Photobooth.csproj", "{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}.Debug|x64.ActiveCfg = Debug|x64
+		{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}.Debug|x64.Build.0 = Debug|x64
+		{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}.Release|x64.ActiveCfg = Release|x64
+		{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {194D1550-4FEF-48F4-AFC5-A3AE1FDC0159}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>App_Photobooth</id>
+    <version>1.0.0</version>
+    <authors>App_Photobooth</authors>
+    <description>Package Description</description>
+    <repository type="git" commit="877c2ee0b98ac4e72d2d9de85023b8faf0512954" />
+    <dependencies>
+      <group targetFramework="net8.0-windows7.0">
+        <dependency id="QRCoder" version="1.6.0" exclude="Build,Analyzers" />
+        <dependency id="System.Data.SQLite" version="1.0.119" exclude="Build,Analyzers" />
+        <dependency id="System.IO.Ports" version="9.0.8" exclude="Build,Analyzers" />
+        <dependency id="System.Management" version="9.0.7" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+    <frameworkReferences>
+      <group targetFramework="net8.0-windows7.0">
+        <frameworkReference name="Microsoft.WindowsDesktop.App.WPF" />
+      </group>
+    </frameworkReferences>
+  </metadata>
+  <files>
+    <file src="D:\Desktop-App\App_Photobooth\bin\x64\Debug\net8.0-windows\App_Photobooth.runtimeconfig.json" target="lib\net8.0-windows7.0\App_Photobooth.runtimeconfig.json" />
+    <file src="D:\Desktop-App\App_Photobooth\bin\x64\Debug\net8.0-windows\App_Photobooth.dll" target="lib\net8.0-windows7.0\App_Photobooth.dll" />
+  </files>
+</package>

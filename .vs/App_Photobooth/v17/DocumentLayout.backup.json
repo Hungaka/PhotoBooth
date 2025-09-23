@@ -1,0 +1,144 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Desktop-App\\App_Photobooth_70D_Ver_2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}|App_Photobooth.csproj|d:\\desktop-app\\app_photobooth_70d_ver_2\\forms\\capture.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}|App_Photobooth.csproj|solutionrelative:forms\\capture.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}|App_Photobooth.csproj|d:\\desktop-app\\app_photobooth_70d_ver_2\\forms\\capture.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}|App_Photobooth.csproj|solutionrelative:forms\\capture.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Photobooth\\edsdklib-1.1.2\\EDSDKLib-1.1.2\\EDSDKLib\\API\\Helper\\ApiThread.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Photobooth\\edsdklib-1.1.2\\EDSDKLib-1.1.2\\EDSDKLib\\API\\Helper\\STAThread.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}|App_Photobooth.csproj|d:\\desktop-app\\app_photobooth_70d_ver_2\\forms\\choosecamera.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}|App_Photobooth.csproj|solutionrelative:forms\\choosecamera.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}|App_Photobooth.csproj|d:\\desktop-app\\app_photobooth_70d_ver_2\\forms\\final.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}|App_Photobooth.csproj|solutionrelative:forms\\final.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}|App_Photobooth.csproj|d:\\desktop-app\\app_photobooth_70d_ver_2\\forms\\payment.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}|App_Photobooth.csproj|solutionrelative:forms\\payment.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}|App_Photobooth.csproj|d:\\desktop-app\\app_photobooth_70d_ver_2\\forms\\payment.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C2BC7B61-72AC-4EC7-9DC4-1854BDB45726}|App_Photobooth.csproj|solutionrelative:forms\\payment.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ApiThread.cs",
+              "DocumentMoniker": "D:\\Photobooth\\edsdklib-1.1.2\\EDSDKLib-1.1.2\\EDSDKLib\\API\\Helper\\ApiThread.cs",
+              "RelativeDocumentMoniker": "..\\..\\Photobooth\\edsdklib-1.1.2\\EDSDKLib-1.1.2\\EDSDKLib\\API\\Helper\\ApiThread.cs",
+              "ToolTip": "D:\\Photobooth\\edsdklib-1.1.2\\EDSDKLib-1.1.2\\EDSDKLib\\API\\Helper\\ApiThread.cs",
+              "RelativeToolTip": "..\\..\\Photobooth\\edsdklib-1.1.2\\EDSDKLib-1.1.2\\EDSDKLib\\API\\Helper\\ApiThread.cs",
+              "ViewState": "AgIAAJoDAAAAAAAAAAAcwO4DAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-19T07:46:24.262Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "STAThread.cs",
+              "DocumentMoniker": "D:\\Photobooth\\edsdklib-1.1.2\\EDSDKLib-1.1.2\\EDSDKLib\\API\\Helper\\STAThread.cs",
+              "RelativeDocumentMoniker": "..\\..\\Photobooth\\edsdklib-1.1.2\\EDSDKLib-1.1.2\\EDSDKLib\\API\\Helper\\STAThread.cs",
+              "ToolTip": "D:\\Photobooth\\edsdklib-1.1.2\\EDSDKLib-1.1.2\\EDSDKLib\\API\\Helper\\STAThread.cs",
+              "RelativeToolTip": "..\\..\\Photobooth\\edsdklib-1.1.2\\EDSDKLib-1.1.2\\EDSDKLib\\API\\Helper\\STAThread.cs",
+              "ViewState": "AgIAAIQAAAAAAAAAAADgv5gAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-19T07:26:34.627Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ChooseCamera.xaml",
+              "DocumentMoniker": "D:\\Desktop-App\\App_Photobooth_70D_Ver_2\\Forms\\ChooseCamera.xaml",
+              "RelativeDocumentMoniker": "Forms\\ChooseCamera.xaml",
+              "ToolTip": "D:\\Desktop-App\\App_Photobooth_70D_Ver_2\\Forms\\ChooseCamera.xaml",
+              "RelativeToolTip": "Forms\\ChooseCamera.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-09-19T06:02:09.093Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Capture.xaml",
+              "DocumentMoniker": "D:\\Desktop-App\\App_Photobooth_70D_Ver_2\\Forms\\Capture.xaml",
+              "RelativeDocumentMoniker": "Forms\\Capture.xaml",
+              "ToolTip": "D:\\Desktop-App\\App_Photobooth_70D_Ver_2\\Forms\\Capture.xaml",
+              "RelativeToolTip": "Forms\\Capture.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-09-19T06:00:57.288Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Payment.xaml",
+              "DocumentMoniker": "D:\\Desktop-App\\App_Photobooth_70D_Ver_2\\Forms\\Payment.xaml",
+              "RelativeDocumentMoniker": "Forms\\Payment.xaml",
+              "ToolTip": "D:\\Desktop-App\\App_Photobooth_70D_Ver_2\\Forms\\Payment.xaml",
+              "RelativeToolTip": "Forms\\Payment.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-09-19T04:00:34.451Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Capture.xaml.cs",
+              "DocumentMoniker": "D:\\Desktop-App\\App_Photobooth_70D_Ver_2\\Forms\\Capture.xaml.cs",
+              "RelativeDocumentMoniker": "Forms\\Capture.xaml.cs",
+              "ToolTip": "D:\\Desktop-App\\App_Photobooth_70D_Ver_2\\Forms\\Capture.xaml.cs",
+              "RelativeToolTip": "Forms\\Capture.xaml.cs",
+              "ViewState": "AgIAAFwAAAAAAAAAAAAwwGQCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-19T03:41:30.689Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Final.xaml.cs",
+              "DocumentMoniker": "D:\\Desktop-App\\App_Photobooth_70D_Ver_2\\Forms\\Final.xaml.cs",
+              "RelativeDocumentMoniker": "Forms\\Final.xaml.cs",
+              "ToolTip": "D:\\Desktop-App\\App_Photobooth_70D_Ver_2\\Forms\\Final.xaml.cs",
+              "RelativeToolTip": "Forms\\Final.xaml.cs",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAowAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-19T04:43:41.614Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Payment.xaml.cs",
+              "DocumentMoniker": "D:\\Desktop-App\\App_Photobooth_70D_Ver_2\\Forms\\Payment.xaml.cs",
+              "RelativeDocumentMoniker": "Forms\\Payment.xaml.cs",
+              "ToolTip": "D:\\Desktop-App\\App_Photobooth_70D_Ver_2\\Forms\\Payment.xaml.cs",
+              "RelativeToolTip": "Forms\\Payment.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-19T04:00:33.856Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

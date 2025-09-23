@@ -1,0 +1,78 @@
+﻿<Page
+    x:Class="App_Photobooth.Forms.Final"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:nav="clr-namespace:System.Windows.Navigation;assembly=PresentationFramework"
+    nav:JournalEntry.KeepAlive="False"
+    Title="Final"
+    d:DesignHeight="1080"
+    d:DesignWidth="1920"
+    Background="#1A094A"
+    mc:Ignorable="d">
+
+    <Grid>
+        <Image
+            Grid.Row="0"
+            Grid.RowSpan="2"
+            Panel.ZIndex="-1"
+            Opacity="1"
+            Source="pack://application:,,,/Assets/images/bg-rainbow.jpg"
+            Stretch="UniformToFill" />
+
+        <!-- Lời cảm ơn -->
+        <TextBlock
+            Margin="0,40,0,0"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top"
+            FontSize="48"
+            FontWeight="Bold"
+            Foreground="Black"
+            Text="Cảm ơn quý khách!"
+            TextAlignment="Center" />
+        
+        <!-- QR ở giữa -->
+        <Border
+            Width="520"
+            Padding="24"
+            Background="#CCFFFFFF"
+            CornerRadius="16"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            BorderThickness="1"
+                BorderBrush="Black">
+            <StackPanel HorizontalAlignment="Center">
+                <TextBlock
+                    Text="Quét QR để lấy ảnh"
+                    FontSize="28"
+                    FontWeight="Bold"
+                    Foreground="#111"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,12"/>
+                <Image
+                    x:Name="QrImage"
+                    Width="360"
+                    Height="360"
+                    Stretch="Fill"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,12"/>
+                <TextBlock
+                    x:Name="QrText"
+                    Text=""
+                    FontSize="18"
+                    Foreground="#333"
+                    TextWrapping="Wrap"
+                    TextTrimming="CharacterEllipsis"
+                    Visibility="Hidden"
+                    TextAlignment="Center"/>
+                <TextBlock
+                    Text="* Lưu ý: QR có hiệu lực trong 24 giờ"
+                    FontSize="14"
+                    Foreground="#666"
+                    Margin="0,8,0,0"
+                    TextAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

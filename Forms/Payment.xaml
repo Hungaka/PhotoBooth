@@ -1,0 +1,224 @@
+﻿<Page
+    x:Class="App_Photobooth.Forms.Payment"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:App_Photobooth.Forms"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Payment"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d"
+    Loaded="Page_Loaded"
+    Unloaded="Page_Unloaded">
+
+    <Grid>
+        <Image
+            Grid.Row="0"
+            Grid.RowSpan="2"
+            Panel.ZIndex="-1"
+            Opacity="1"
+            Source="pack://application:,,,/Assets/images/bg-rainbow.jpg"
+            Stretch="UniformToFill" />
+
+        <!--  Main Card  -->
+        <Border
+            Width="550"
+            Height="650"
+            Padding="20, 10, 20, 0"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Background="#FFF8FBFF"
+            BorderBrush="#FFE1E5F0"
+            BorderThickness="1"
+            CornerRadius="20">
+            <StackPanel>
+                <StackPanel 
+                    HorizontalAlignment="Center" 
+                    Orientation="Vertical"
+                    Margin="0,0,0,20">
+                    <!--  Replace with actual icon path  -->
+                    <TextBlock
+                        Margin="10"
+                        HorizontalAlignment="Center"
+                        FontSize="25"
+                        FontWeight="Bold"
+                        Text="Nạp tiền vào máy" />
+                    <TextBlock
+                        Foreground="Gray"
+                        Text="Vui lòng chọn số lượng bản in"
+                        TextAlignment="Center" />
+                </StackPanel>
+
+                <!--  Số lượng bản in  -->
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Margin="0,5">
+                    <!-- Nút trừ -->
+                    <Button
+                    x:Name="DecreasePrintButton"
+                    Width="50"
+                    Height="50"
+                    Margin="10,0"
+                    FontSize="24"
+                    FontWeight="Bold"
+                    Content="-"
+                    Cursor="Hand"
+                    Background="#FFE0F0FF"
+                    BorderBrush="#FFB0C4DE"
+                    BorderThickness="2"
+                    Click="DecreasePrintCount_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border CornerRadius="25"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <!-- TextBlock hiển thị số lượng bản in -->
+                    <Border Width="60" Height="50" Background="#FFF0F0F0" CornerRadius="10"
+                    BorderBrush="#FFCCCCCC" BorderThickness="1"
+                    VerticalAlignment="Center" Margin="10,0">
+                        <TextBlock
+                        x:Name="PrintCountText"
+                        Text="1"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        TextAlignment="Center" />
+                    </Border>
+
+                    <!-- Nút cộng -->
+                    <Button
+                    x:Name="IncreasePrintButton"
+                    Width="50"
+                    Height="50"
+                    Margin="10,0"
+                    FontSize="24"
+                    FontWeight="Bold"
+                    Content="+"
+                    Cursor="Hand"
+                    Background="#FFE0F0FF"
+                    BorderBrush="#FFB0C4DE"
+                    BorderThickness="2"
+                    Click="IncreasePrintCount_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border CornerRadius="25"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                </StackPanel>
+
+
+                <StackPanel Margin="0,20,0,0">
+                    <UniformGrid Columns="2">
+                        <!-- Các dòng tiền -->
+                        <TextBlock Text="Số tiền cần thanh toán" />
+                        <TextBlock
+                        x:Name="TotalAmountText"
+                        FontSize="20"
+                        HorizontalAlignment="Right"
+                        Foreground="HotPink"
+                        Margin="0,0,0,15"
+                        Text="60,000đ" />
+
+                        <TextBlock Text="Đã nhận" />
+                        <TextBlock
+                        x:Name="ReceivedAmountText"
+                        FontSize="20"
+                        HorizontalAlignment="Right"
+                        Foreground="MediumSeaGreen"
+                        Text="20,000đ" />
+
+                        <TextBlock Text="Còn thiếu" />
+                        <TextBlock
+                        x:Name="RemainingAmountText"
+                        FontSize="20"
+                        HorizontalAlignment="Right"
+                        Foreground="HotPink"
+                        Text="40,000đ" />
+                    </UniformGrid>
+
+                    <ProgressBar
+                    x:Name="PaymentProgressBar"
+                    Height="10"
+                    Margin="0,10,0,10"
+                    Background="#FFECECEC"
+                    Foreground="HotPink"
+                    Maximum="60"
+                    Minimum="0"
+                    Value="20" />
+
+                    <TextBlock
+                    x:Name="StatusText"
+                    Margin="0,5,0,0"
+                    FontSize="12"
+                    Foreground="Gray"
+                    Text="Tiếp tục nạp tiền cho đến khi đủ số tiền yêu cầu"
+                    TextAlignment="Center" />
+                </StackPanel>
+
+                <!--  Tiêu đề Khe nhận tiền  -->
+                <StackPanel
+                    Margin="0,20,0,10"
+                    HorizontalAlignment="Center"
+                    Orientation="Vertical">
+                    <TextBlock
+                        Margin="0,0,0,5"
+                        FontSize="14"
+                        FontWeight="Bold"
+                        Foreground="Gray"
+                        Text="↓ Khe nhận tiền" />
+                    <Border
+                        Width="120"
+                        Height="80"
+                        Background="#FFE0F7EC"
+                        BorderBrush="#FFAAE6CC"
+                        BorderThickness="2"
+                        Margin="0,0,0,5"
+                        CornerRadius="12">
+                        <Image
+                            Width="60"
+                            Height="60"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Source="pack://application:,,,/Assets/images/dti_main.png" />
+                        <!--  Replace with actual icon path  -->
+                    </Border>
+                </StackPanel>
+
+                <Button
+                x:Name="CancelButton"
+                Height="50"
+                Background="#FFEEEEEE"
+                BorderBrush="#FFCCCCCC"
+                BorderThickness="1"
+                Content="× Hủy bỏ"
+                FontWeight="Bold"
+                Click="CancelButton_Click" />
+
+                <Button
+                    x:Name="EnterButton"
+                    Height="50"
+                    Background="#FFEEEE"
+                    BorderBrush="Green"
+                    BorderThickness="1"
+                    Content="Xác nhận"
+                    FontWeight="Bold"
+                    Click="EnterButton_Click" />
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</Page>

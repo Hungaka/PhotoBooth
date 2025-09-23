@@ -1,0 +1,79 @@
+﻿<Page x:Class="App_Photobooth.Forms.PinEntry"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:App_Photobooth.Forms"
+      mc:Ignorable="d" 
+      Background="#FF111111"
+      Title="PinEntry">
+
+    <Page.Resources>
+        <Style x:Key="PinButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="80" />
+            <Setter Property="Height" Value="80" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="#444" />
+            <Setter Property="BorderBrush" Value="#888" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="40">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+    
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <!-- Label -->
+            <TextBlock Text="Security Pin"
+               FontSize="28"
+               Foreground="White"
+               HorizontalAlignment="Center"
+               Margin="0,0,0,20" />
+
+            <!-- PIN display -->
+            <TextBlock x:Name="PinDisplay"
+               FontSize="28"
+               FontWeight="Bold"
+               Foreground="White"
+               TextAlignment="Center"
+               HorizontalAlignment="Center"
+               Width="200"
+               Margin="0,0,0,20" />
+
+            <!-- Keypad -->
+            <UniformGrid Rows="4" Columns="3" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,10,0,0">
+                <!-- Buttons 1-9 -->
+                <Button Content="1" Click="Digit_Click" Style="{StaticResource PinButtonStyle}" />
+                <Button Content="2" Click="Digit_Click" Style="{StaticResource PinButtonStyle}" />
+                <Button Content="3" Click="Digit_Click" Style="{StaticResource PinButtonStyle}" />
+                <Button Content="4" Click="Digit_Click" Style="{StaticResource PinButtonStyle}" />
+                <Button Content="5" Click="Digit_Click" Style="{StaticResource PinButtonStyle}" />
+                <Button Content="6" Click="Digit_Click" Style="{StaticResource PinButtonStyle}" />
+                <Button Content="7" Click="Digit_Click" Style="{StaticResource PinButtonStyle}" />
+                <Button Content="8" Click="Digit_Click" Style="{StaticResource PinButtonStyle}" />
+                <Button Content="9" Click="Digit_Click" Style="{StaticResource PinButtonStyle}" />
+
+                <!-- Empty -->
+                <Button Content="⌫" Click="Backspace_Click" Style="{StaticResource PinButtonStyle}" />
+                <!-- 0 -->
+                <Button Content="0" Click="Digit_Click" Style="{StaticResource PinButtonStyle}" />
+                <!-- Backspace -->
+                <Button Content="✔" Click="Enter_Click" Style="{StaticResource PinButtonStyle}" />
+            </UniformGrid>
+        </StackPanel>
+
+    </Grid>
+</Page>

@@ -1,0 +1,127 @@
+﻿<Page x:Class="App_Photobooth.Forms.Revenue"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d"
+      Background="#F5F7FA">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <!-- Nút Setting góc phải -->
+        <!-- Nút Thoát (dịch trái một chút để chừa chỗ cho nút camera) -->
+        <Button x:Name="ExitAdminButton"
+        Content="❌"
+        FontSize="30"
+        Width="60"
+        Height="60"
+        HorizontalAlignment="Right"
+        VerticalAlignment="Top"
+        Margin="0,0,100,0" 
+        Background="#FFFFFF"
+        BorderBrush="#DDDDDD"
+        BorderThickness="1"
+        ToolTip="Thoát khỏi admin"
+        Cursor="Hand"
+        Click="ExitAdminButton_Click"
+        Panel.ZIndex="10">
+            <Button.Effect>
+                <DropShadowEffect BlurRadius="5" Opacity="0.3" />
+            </Button.Effect>
+        </Button>
+
+        <!-- Nút Cài đặt (giữ nguyên ở sát phải) -->
+        <Button x:Name="SettingsButton"
+        Content="⚙"
+        FontSize="30"
+        Width="60"
+        Height="60"
+        HorizontalAlignment="Right"
+        VerticalAlignment="Top"
+        Margin="0,0,10,0"
+        Background="#FFFFFF"
+        BorderBrush="#DDDDDD"
+        BorderThickness="1"
+        ToolTip="Cài đặt"
+        Cursor="Hand"
+        Click="SettingsButton_Click"
+        Panel.ZIndex="10">
+            <Button.Effect>
+                <DropShadowEffect BlurRadius="5" Opacity="0.3" />
+            </Button.Effect>
+        </Button>
+
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+            <Grid Margin="40">
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Width="700">
+                <!-- Tổng, Hôm nay, Tháng này -->
+                <UniformGrid Columns="3" Margin="0,0,0,30" HorizontalAlignment="Center">
+                    <Border Background="#4CAF50" Padding="20" CornerRadius="12" Margin="10">
+                        <StackPanel>
+                            <TextBlock Text="Tổng doanh thu" FontSize="16" Foreground="White" />
+                            <TextBlock x:Name="TotalRevenueText" FontSize="24" FontWeight="Bold" Foreground="White" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#2196F3" Padding="20" CornerRadius="12" Margin="10">
+                        <StackPanel>
+                            <TextBlock Text="Hôm nay" FontSize="16" Foreground="White" />
+                            <TextBlock x:Name="TodayRevenueText" FontSize="24" FontWeight="Bold" Foreground="White" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#FF9800" Padding="20" CornerRadius="12" Margin="10">
+                        <StackPanel>
+                            <TextBlock Text="Tháng này" FontSize="16" Foreground="White" />
+                            <TextBlock x:Name="ThisMonthRevenueText" FontSize="24" FontWeight="Bold" Foreground="White" />
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!-- Danh sách doanh thu từng ngày trong tháng -->
+                <TextBlock Text="🗓 Doanh thu từng ngày" FontSize="20" FontWeight="Bold" Margin="0,0,0,10" />
+                <ListView x:Name="DailyList" Margin="0,10,0,30" BorderThickness="0">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="White" CornerRadius="8" Padding="10" Margin="5" BorderBrush="#DDD" BorderThickness="1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Day}" FontSize="16" Margin="0,0,20,0" />
+                                    <TextBlock Text="{Binding Revenue, StringFormat={}{0:N0}đ}" Grid.Column="1" FontSize="16" FontWeight="Bold" Foreground="#3F51B5" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <!-- Danh sách doanh thu theo tháng -->
+                <TextBlock Text="📅 Doanh thu từng tháng" FontSize="20" FontWeight="Bold" Margin="0,0,0,10" />
+                <ListView x:Name="MonthlyList" Margin="0,10,0,0" BorderThickness="0">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="White" CornerRadius="8" Padding="10" Margin="5" BorderBrush="#DDD" BorderThickness="1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Month}" FontSize="16" Margin="0,0,20,0"/>
+                                    <TextBlock Text="{Binding Revenue, StringFormat={}{0:N0}đ}" Grid.Column="1" FontSize="16" FontWeight="Bold" Foreground="#FF5722" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+    </Grid>
+</Page>
