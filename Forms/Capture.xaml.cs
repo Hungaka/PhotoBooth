@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -60,6 +60,10 @@ namespace App_Photobooth.Forms
         private volatile bool _hasPreview = false;     // đã nhận frame đủ sáng
         private const byte BrightnessThreshold = 12;   // 0..255: >=12 coi là không-đen
         private const int BrightnessSampleStep = 16;   // lấy mẫu mỗi 16px để tính nhanh
+
+        // Đếm số lần chụp để refresh LiveView định kỳ
+        private int _captureCount = 0;
+        private DispatcherTimer _liveViewRefreshTimer;
         #endregion
 
         #region Logging
@@ -84,6 +88,7 @@ namespace App_Photobooth.Forms
             SetImageAction = (BitmapImage img) => { bgbrush.ImageSource = img; };
             IsInit = true;
             Log("Capture: ctor done");
+            StartLiveViewRefreshTimer();
             OpenSession();
         }
 
@@ -97,6 +102,11 @@ namespace App_Photobooth.Forms
             {
                 try
                 {
+                    if (_liveViewRefreshTimer != null)
+                    {
+                        _liveViewRefreshTimer.Stop();
+                        _liveViewRefreshTimer.Tick -= null; // Detach event
+                    }
                     if (MainCamera != null)
                     {
                         MainCamera.LiveViewUpdated -= MainCamera_LiveViewUpdated;
@@ -147,9 +157,12 @@ namespace App_Photobooth.Forms
                 bool frameIsBright = IsFrameBright(pixels, w, h, stride);
                 if (frameIsBright) _hasPreview = true;
 
+                // Thêm logging để debug
+                Console.WriteLine($"LiveView frame: Bright={frameIsBright}, Suppressed={DateTime.UtcNow < _suppressPreviewUntil}, Busy={_captureBusy}");
+
                 Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Render, new Action(() =>
                 {
-                    if (_uiDetached || _sessionEnding) return;
+                    if (_uiDetached || _sessionEnding || !frameIsBright) return; // Chỉ update nếu frame sáng
 
                     lock (_wbLock)
                     {
@@ -264,8 +277,8 @@ namespace App_Photobooth.Forms
                     }
                     else
                     {
-                        // ✅ KHÔNG restart EVF – nó đang chạy liên tục
-                        await Task.Delay(200);
+                        // Tăng thời gian chờ để LiveView ổn định
+                        await Task.Delay(500); // Từ 200ms lên 500ms để tránh frame đen
                         if (!_sessionEnding && !_uiDetached)
                             CountDownTakePhoto();
                     }
@@ -457,6 +470,20 @@ namespace App_Photobooth.Forms
             try { MainCamera.CloseSession(); } catch { }
             try { OpenSession(); } catch { }
         }
+
+        private void StartLiveViewRefreshTimer()
+        {
+            _liveViewRefreshTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+            _liveViewRefreshTimer.Tick += (s, e) => {
+                if (_captureCount % 5 == 0 && _captureCount > 0 && MainCamera.IsLiveViewOn)
+                {
+                    MainCamera.StopLiveView();
+                    MainCamera.StartLiveView();
+                    Console.WriteLine("✅ LiveView refreshed after 5 captures");
+                }
+            };
+            _liveViewRefreshTimer.Start();
+        }
         #endregion
 
         #region Shoot (KHÔNG stop EVF khi chụp)
@@ -466,12 +493,23 @@ namespace App_Photobooth.Forms
 
             try
             {
-                // Không dừng EVF; để realtime liên tục
                 _captureBusy = true;
                 _suppressPreviewUntil = DateTime.UtcNow.AddMilliseconds(300);
+                _hasPreview = false; // Reset để đợi frame sáng sau khi chụp
+                _captureCount++; // Đếm số lần chụp
 
                 Console.WriteLine("[Shoot] Call TakePhoto()");
                 MainCamera.TakePhoto();
+
+                // Tạm dừng và restart LiveView để tránh frame đen sau chụp
+                await Task.Delay(100);
+                if (MainCamera.IsLiveViewOn)
+                {
+                    MainCamera.StopLiveView();
+                    await Task.Delay(50);
+                    MainCamera.StartLiveView();
+                    Console.WriteLine("✅ LiveView restarted after capture");
+                }
             }
             catch (Exception ex)
             {
